@@ -40,8 +40,8 @@ jobs:
       - name: 公開するファイルをまとめる
         run: |
           mkdir -p site
-          cp index.html .nojekyll site/
-          cp -r data site/
+          cp index.html .nojekyll manifest.webmanifest sw.js site/
+          cp -r data icons site/
 
       - uses: actions/configure-pages@v5
 

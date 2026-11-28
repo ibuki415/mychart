@@ -20,6 +20,8 @@ GitHub Actions(クラウドのPC) ── 30分ごとに fetch.py を実行
 | `fetch.py` | 株価を取ってきて `data/` に保存する Python。銘柄はここの `SYMBOLS` で増減 |
 | `.github/workflows/update.yml` | 「いつ・何を実行するか」の設定(30分ごと・手動実行) |
 | `requirements.txt` | Python で使うライブラリ(yfinance) |
+| `manifest.webmanifest`・`icons/` | ホーム画面に追加したときのアプリ名・アイコン・全画面表示の設定 |
+| `sw.js` | 画面とデータを端末に保存して、2回目以降すぐ開けるようにする仕組み |
 
 ## 最初の設定(1回だけ)
 

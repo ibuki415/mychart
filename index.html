@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>マイチャート</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#131722">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="マイチャート">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 /* VOICE: 計器盤のように静かで正確。装飾なし、数字が主役
    IDEA: トレーダーの端末画面。上に道具、残り全部がチャート
@@ -333,6 +341,14 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
   const i=symbols.findIndex(s=>s.id===savedId);state.sym=i>=0?i:0;
   fillSymbols();renderList();route();
 })();
+
+// ---- アプリとして使う設定 ----
+// 2回目以降すぐ開けるように画面とデータを端末に保存する
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// ホーム画面から開いたアプリは閉じずに裏に残るので、10分以上たって戻ってきたら最新データを読み直す
+let loadedAt=Date.now();
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&Date.now()-loadedAt>10*60*1000){loadedAt=Date.now();location.reload()}});
 }
 </script>
 </body>

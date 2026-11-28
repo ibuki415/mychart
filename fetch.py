@@ -29,6 +29,7 @@ SYMBOLS = [
     {"code": "RDDT",   "id": "RDDT", "name": "レディット",               "ex": "NYSE",   "cur": "USD"},
     {"code": "PANW",   "id": "PANW", "name": "パロアルトネットワークス", "ex": "NASDAQ", "cur": "USD"},
     {"code": "9007.T", "id": "9007", "name": "小田急電鉄",               "ex": "東証",   "cur": "JPY"},
+    {"code": "8001.T", "id": "8001", "name": "伊藤忠商事",               "ex": "東証",   "cur": "JPY"},
     {"code": "1329.T", "id": "1329", "name": "iシェアーズ・コア 日経225", "ex": "東証",   "cur": "JPY"},
 ]
 
